@@ -972,10 +972,6 @@ def get_vip_image_path(image_file):
     return f'{image_file}'
 
 
-def vip_ver_change(vip_ver_currently_selected):
-    if vip_ver_currently_selected == 'Simple':
-        return f'Simple Lines'
-    return f'Complex Lines'
 
 
 def vip_settings_change(req_settings,req_input_path,req_vip_cv2_oil_pinsel,req_vip_cv2_oil_radius,req_vip_cv2_aquarell_pinsel,req_vip_cv2_aquarell_radius,req_vip_cv2_bleistift_pinsel,req_vip_cv2_point_color):
@@ -3070,27 +3066,7 @@ def create_app():
                 
 
 
-
-            vip_ver.change(
-                vip_ver_change,
-                vip_ver,
-                vip_ver_text
-            )
-            
-            
-            btn_vip_generate.click(
-                get_vip_image_path,
-                vip_image_input,
-                vip_image_input_path
-            ).then(
-                lambda: gr.update(visible=True), 
-                None, 
-                row_vip_out
-            ).then(
-                vip_generate,
-                [vip_image_input_path,vip_model,vip_ver_text],
-                [vip_output,vip_output_text]
-            )            
+        
             
             btn_vip_generate_oil.click(
                 get_vip_image_path,
